@@ -1,0 +1,411 @@
+/* ==========================================================
+   VARIÁVEIS GLOBAIS
+   ========================================================== */
+:root {
+    --primary-blue: #015DAA;
+    --primary-blue-light: #0057A2;
+    --primary-red: #D32F2F;
+    --primary-white: #F0F2F9;
+    --primary-background: rgba(247, 247, 247, 0.85);
+    --blue-light: #0066CC;
+    --gray-light: #E1E5E9;
+    --gray-medium: #9BA7B3;
+    --gray-dark: #4A5568;
+    --white-soft: #FAFBFC;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --fonte-main: 'sans-serif';
+
+    --shadow-subtle: 0 2px 8px rgba(0, 75, 141, 0.1);
+    --shadow-medium: 0 4px 20px rgba(0, 75, 141, 0.15);
+
+    --gradient-blue: linear-gradient(135deg, var(--primary-blue) 0%, var(--blue-light) 100%);
+}
+
+/* Reset do Streamlit */
+.stAppDeployButton {
+    display: none;
+}
+
+#MainMenu {
+    display: none;
+}
+
+/* ==========================================================
+   LAYOUT GLOBAL
+   ========================================================== */
+.stApp {
+    background: var(--primary-white);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--gray-dark);
+    font-family: var(--fonte-main);
+    min-height: 100vh;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background: var(--primary-blue);
+    border-right: 1px solid var(--primary-white);
+    padding: 1.2rem 1rem;
+    box-shadow: 2px 0 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Blocos com borda */
+div[data-testid="stVerticalBlock"] > div[style*="border: 1px solid rgb(230, 234, 241)"],
+div[data-testid="stHorizontalBlock"] > div[style*="border: 1px solid rgb(230, 234, 241)"] {
+    background-color: var(--primary-white) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+}
+
+
+/* ==========================================================
+    AJUSTES BÁSICOS STREAMLIT
+   ========================================================== */
+.stDeployButton {
+    display: none;
+}
+
+footer {
+    visibility: hidden;
+}
+
+header[data-testid="stHeader"] {
+    background: var(--primary-white);
+    border-bottom: 1px solid var(--gray-light);
+}
+
+
+/* ==========================================================
+   SCROLLBAR
+   ========================================================== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--gray-light);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-blue);
+    border-radius: 4px;
+    transition: var(--transition-smooth);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--blue-light);
+}
+
+
+/* ==========================================================
+   COMPONENTES – INPUTS
+   ========================================================== */
+
+/* Number Input */
+.stNumberInput input {
+    background: var(--primary-white);
+    border: 2px solid var(--gray-light);
+    border-radius: 8px;
+    padding: 6px 10px;
+    transition: var(--transition-smooth);
+}
+
+.stNumberInput input:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(0, 75, 141, 0.2);
+}
+
+/* Text Input */
+div[data-testid="stTextInput"] > div > div {
+    background: var(--primary-white) !important;
+    border: 2px solid var(--gray-light) !important;
+    border-radius: 8px !important;
+    transition: var(--transition-smooth) !important;
+}
+
+div[data-testid="stTextInput"] > div > div:hover {
+    border-color: var(--primary-blue) !important;
+    box-shadow: 0 0 0 1px rgba(0, 75, 141, 0.1) !important;
+}
+
+div[data-testid="stTextInput"] > div > div:focus-within {
+    border-color: var(--primary-blue) !important;
+    box-shadow: 0 0 0 3px rgba(0, 75, 141, 0.2) !important;
+}
+
+div[data-testid="stTextInput"] input {
+    background: transparent !important;
+    color: var(--gray-dark) !important;
+    font-family: var(--fonte-main) !important;
+    font-size: 0.95rem !important;
+    padding: 0.75rem 1rem !important;
+    border: none !important;
+}
+
+div[data-testid="stTextInput"] input::placeholder {
+    color: var(--gray-medium) !important;
+    opacity: 0.8 !important;
+    font-style: italic !important;
+}
+
+/* Selectbox */
+.stSelectbox[data-testid="stSelectbox"] > div > div {
+    background: var(--primary-white);
+    border: 2px solid var(--gray-light);
+    border-radius: 8px;
+    transition: var(--transition-smooth);
+}
+
+.stSelectbox[data-testid="stSelectbox"] > div > div:hover {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 1px rgba(0, 75, 141, 0.1);
+}
+
+.stSelectbox[data-testid="stSelectbox"] > div > div:focus-within {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(0, 75, 141, 0.2);
+}
+
+/* Date / Time Input – Ajuste geral */
+.stDateInput, .stTimeInput {
+    width: 100% !important;
+}
+
+.stDateInput > div > div,
+.stTimeInput > div > div {
+    width: 100% !important;
+    height: 42px !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stDateInput input,
+.stTimeInput input {
+    width: 100% !important;
+    font-size: 14px !important;
+    padding: 6px 10px !important;
+}
+
+
+/* ==========================================================
+   LABELS DOS CAMPOS
+   ========================================================== */
+.stTextInput > label,
+.stNumberInput > label,
+.stSelectbox > label,
+.stDateInput > label {
+    color: var(--gray-dark) !important;
+    font-family: var(--fonte-main) !important;
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+    margin-bottom: 0.4rem !important;
+}
+
+
+/* ==========================================================
+   BOTÕES
+   ========================================================== */
+.stButton > button {
+    background: var(--primary-white) !important;
+    color: var(--primary-blue) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important; /* borda leve */
+    border-radius: 10px !important;
+    padding: 0.75rem 1.5rem !important;
+    font-family: var(--fonte-main) !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    transition: var(--transition-smooth) !important;
+
+    /* sombra suave */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+}
+
+.stButton > button:hover {
+    background: var(--primary-blue-light) !important;
+    color: white !important;
+    transform: translateY(-2px);
+
+    /* sombra mais forte ao passar o mouse */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15) !important;
+}
+
+
+/* ==========================================================
+   TABS E TITULAÇÃO
+   ========================================================== */
+.stTabs [data-baseweb="tab-list"] {
+    background: linear-gradient(135deg, var(--primary-white), var(--white-soft));
+    border-radius: 16px;
+    padding: 0.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 6px rgba(0, 75, 141, 0.1);
+}
+
+.stTabs [data-baseweb="tab"] {
+    background: transparent;
+    border: none;
+    border-radius: 120px;
+    padding: 1rem 2rem;
+    font-family: var(--fonte-main);
+    font-weight: 500;
+    color: var(--gray-dark);
+    transition: var(--transition-smooth);
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+    background: rgba(0, 75, 141, 0.1);
+    color: var(--primary-blue);
+}
+
+.stTabs [data-baseweb="tab"][aria-selected="true"] {
+    background: linear-gradient(135deg, var(--primary-blue), var(--blue-light));
+    color: var(--primary-white);
+    transform: translateY(-2px);
+}
+
+/* Títulos */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--fonte-main);
+    color: var(--primary-blue) !important;
+    text-align: center !important;
+    width: 100% !important;
+}
+
+
+/* ==========================================================
+   FORMULÁRIOS
+   ========================================================== */
+.stForm {
+    background: #FFFFFF !important;
+}
+
+
+/* ==========================================================
+   COMPONENTES VARIADOS
+   ========================================================== */
+.stColumn:not(:has(.info-card)):not(:has([data-testid="stBaseButton-pills"])) {
+    background: #FFFFFF !important;
+}
+
+.alerta-box {
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+}
+
+.text_center {
+    text-align: center;
+}
+
+.text_justify {
+    text-align: justify;
+}
+
+.stMetric {
+    font-size: 0.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Ajustar estilo do Metric */
+
+
+[data-testid="stMetricLabel"] {
+    font-size: 1.2rem !important;
+    color: #000 !important;
+}
+
+[data-testid="stMetricValue"] {
+    font-size: 1.2rem !important;
+    font-weight: bold !important;
+}
+
+[data-testid="stMetricDelta"] {
+    font-size: 1.2rem !important;
+}
+
+
+/* Caixa de login */
+.st-key-login_box {
+    background: rgba(255, 255, 255, 0.85) !important;
+    padding: 2.5rem 2rem !important;
+    border-radius: 16px !important;
+    width: 100% !important;
+    max-width: 700px !important;
+    margin: 0 auto !important;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.12) !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+
+/* Título Principal - Frotas */
+.brand-title {
+    font-family: var(--fonte-main);
+    font-size: 3.5rem;
+    font-weight: 800;
+    text-align: center;
+    margin: 2rem 0;
+    letter-spacing: -0.02em;
+}
+
+.brand-title .text-blue {
+    color: var(--primary-blue);
+}
+
+.brand-title .text-red {
+    color: var(--primary-red);
+}
+
+.text-red {
+     color: var(--primary-red);
+}
+
+/* ============================
+   Cards Informativos
+   ============================ */
+
+/* Container principal do card */
+.info-card {
+    background-color: white !important;
+    border: 1px solid #ddd;
+    border-radius: 16px;
+    padding: 2rem;
+    margin: 1.5rem 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.info-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(to right, #004B8D, #01A3E3);
+    border-radius: 16px 16px 0 0;
+}
+
+/* Efeito hover do card */
+.info-card:hover {
+    transform: translateY(-4px); /* Leve elevação */
+    box-shadow: var(--shadow-medium); /* Sombra mais forte */
+    border-color: var(--primary-blue); /* Borda azul */
+}
+
+/* Título dentro do card */
+.info-card h3 {
+    font-family: var(--fonte-main);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--primary-blue);
+    margin-bottom: 1rem;
+}
+
